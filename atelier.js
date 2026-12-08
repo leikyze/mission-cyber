@@ -33,7 +33,12 @@
 // ---------------------------------------------------------
 function trouverCode(essayer) {
   // 🎯 Ton code ici
-
+  for (let code = 0; code <= 999; code++) {
+    const resultat = essayer (code);
+    if (resultat === true){
+      return code;
+    } 
+  }
 }
 
 
@@ -45,7 +50,20 @@ function trouverCode(essayer) {
 // ---------------------------------------------------------
 function trouverCodeMalin(indice) {
   // 🎯 Ton code ici
+    let mini = 0; 
+    let maxi = 999;
 
+    while (true) {
+     const milieu = Math.floor((mini + maxi) / 2);
+     const resultat = indice (milieu);
+     if (resultat === "ok"){
+      return milieu;
+     }
+     if (resultat === "plus"){
+      mini = milieu + 1;
+     }
+     else maxi = milieu - 1;
+    }
 }
 
 
