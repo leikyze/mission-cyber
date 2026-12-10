@@ -78,14 +78,22 @@ const ALPHABET = "abcdefghijklmnopqrstuvwxyz";
 // decalerLettre("a", 3) doit renvoyer "d"
 function decalerLettre(lettre, decalage) {
   // 🎯 Ton code ici
-
+  const position = ALPHABET.indexOf(lettre);
+  if (position === - 1){
+    return lettre;
+  } 
+  return ALPHABET[position + decalage];
 }
 
 // cesar("chat", 3) doit renvoyer "fkdw"
 // Astuce : utilise TA fonction decalerLettre !
 function cesar(texte, decalage) {
   // 🎯 Ton code ici
-
+  let resultat = "";
+  for (const lettre of texte ){
+    resultat += decalerLettre (lettre, decalage);
+  }
+  return resultat;
 }
 
 
@@ -96,7 +104,13 @@ function cesar(texte, decalage) {
 // ---------------------------------------------------------
 function casserCesar(message, motConnu) {
   // 🎯 Ton code ici
-
+  for (let decalage = 0; decalage <= 25; decalage++){
+    const essais = cesar (message, -decalage);
+    if (essais.includes(motConnu)){
+    return essais;
+    } 
+    return null;
+  }
 }
 
 
@@ -112,7 +126,44 @@ const CHIFFRES = "0123456789";
 
 function noteMotDePasse(mdp) {
   // 🎯 Ton code ici
+  if (MOTS_INTERDITS.includes(mdp.toLowerCase())) return 0;
+  let note = 0; 
+  if (mdp.length >= 8){
+    note++;
+  }
+  if (mdp.length >= 12){
+    note++;
+  }
+  let minuscules = false;
+  let majuscules = false;
+  let chiffres = false;
+  let caractere_special = false;
 
+  for (let lettre of mdp){
+    if (MINUSCULES.includes(lettre)){
+      minuscules = true;
+    }
+    else if(MAJUSCULES.includes(lettre)){
+      majuscules = true;
+    }
+    else if (CHIFFRES.includes(lettre)){
+      chiffres = true;
+    }
+    else caractere_special = true;
+  }
+  if (minuscules === true){
+    note++;
+  }
+  if (majuscules === true){
+    note++;
+  }
+  if (chiffres === true){
+    note++;
+  }
+  if (caractere_special === true){
+    note++;
+  }
+  return note;
 }
 
 
