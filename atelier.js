@@ -190,7 +190,11 @@ function estLeVraiSite(url, vraiDomaine) {
 // ---------------------------------------------------------
 function attaqueDictionnaire(empreinteCible, dictionnaire) {
   // 🎯 Ton code ici
-
+  for (const mot of dictionnaire){
+    if (empreinte(mot) === empreinteCible){
+      return mot;
+    }
+  } return null;
 }
 
 
@@ -200,5 +204,21 @@ function attaqueDictionnaire(empreinteCible, dictionnaire) {
 // ---------------------------------------------------------
 function variantes(mot) {
   // 🎯 Ton code ici
-
+  let leet = "";
+  for (const lettre of mot){
+    if (lettre === "a"){
+      leet += "4";
+    }
+    else if (lettre === "e"){
+      leet += "3"
+    }
+    else if (lettre === "i"){
+      leet += "1"
+    }
+    else if (lettre === "o"){
+      leet += "0"
+    }
+    else leet += lettre;
+  }
+  return [mot, mot[0].toUpperCase() + mot.slice(1), mot + "123", mot + "!", leet];
 }
